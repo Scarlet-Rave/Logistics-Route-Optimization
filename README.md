@@ -8,7 +8,7 @@ No installation or account is required, and your changes stay in your browser.
 
 Click street corners to place your stops, then press "Find a route". Move the slider to look back at any generation. The website opens with a sample town, so you can try it immediately.
 
-> Improved version, built in 2026. The original was an Undergraduate group project completed in 2024.
+> Improved version, built in 2026. The original was an Undergraduate group project completed in November 2024.
 
 ## Screenshots
 
