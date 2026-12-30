@@ -65,7 +65,7 @@ The first version was a Python program that produced one chart. It searched for 
 
 ## Project structure
 
-| To change | Go to |
+| Section | File Location |
 | --- | --- |
 | Colours and layout | `css/app.css` |
 | Genetic algorithm and simple method | `js/genetic.js` |
