@@ -10,7 +10,7 @@ async function open(errors, { w = 1440, h = 900, hash = '', reduce = true, touch
 const ready = p => p.waitForFunction(() => /^Generation (\d+) of \1$/.test(document.getElementById('genText').textContent));
 const T = (p, s) => p.locator(s).first().innerText(), num = async (p, s) => parseFloat(await T(p, s)), pins = p => p.locator('#map .pin').count(), saved = p => p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
 // Screen position of a stop (n), the depot, or an empty corner (found by moving the mouse).
-const pos = async (p, s) => { const b = await p.locator(s).first().boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+const pos = async (p, s) => { let b; while (!(b = await p.locator(s).first().boundingBox())) await p.waitForTimeout(30); /* the map may be redrawn just now */ return [b.x + b.width / 2, b.y + b.height / 2]; };
 async function empty(p, skip = 0) { const b = await pos(p, '#map .home'); for (let r = 60; r < 420; r += 18) for (let a = 0; a < 6.28; a += .5) { const x = b[0] + Math.cos(a) * r, y = b[1] + Math.sin(a) * r; await p.mouse.move(x, y); if (await p.locator('#map .ghost').count() && !skip--) return [x, y]; } throw new Error('no empty corner'); }
 
 const visit = async (p, page, how = 'click') => { await p[how](`[data-nav=${page}]`); await p.waitForSelector(`#v-${page}:not([hidden])`); };
