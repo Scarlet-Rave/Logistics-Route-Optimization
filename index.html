@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Place delivery stops on a drawn town and watch a genetic algorithm find a shorter route.">
+  <meta name="theme-color" content="#eceff2">
+  <title>Logistics Route Optimization</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header>
+    <a class="brand" href="#/"><img src="icon.svg" alt="" width="32" height="32"><span>Logistics Route Optimization</span></a>
+    <nav aria-label="Pages">
+      <a href="#/" data-nav="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h7a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h7"/></svg>Plan</a>
+      <a href="#/compare" data-nav="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 7v10M19 7v10"/></svg>Compare</a>
+      <a href="#/test" data-nav="test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h13M5 12h8M5 17h11"/></svg>Test</a>
+      <a href="#/more" data-nav="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="v-plan" hidden>
+      <h1 class="hide">Plan a route</h1>
+      <svg class="map light" id="map" tabindex="0" role="application" aria-label="Map of a drawn town. Use the arrow keys to move between street corners. Press Enter to add or remove a stop, or D to move the depot there."></svg>
+      <div class="card" id="card">
+        <div class="read"><p class="big"><span id="km"></span> <small id="unit"></small></p><p class="sub" id="sub"></p></div>
+        <div class="slide"><input type="range" id="gen" min="0" value="0" aria-label="Generation"><p class="gen"><span id="genText"></span><button class="link" id="details">Details</button></p></div>
+        <button class="main" id="go"></button>
+      </div>
+    </section>
+    <section id="v-compare" hidden>
+      <h1 class="hide">Compare two methods</h1>
+      <div class="half" id="left"><svg class="map grey" role="img"></svg><div class="foot"><h2>Nearest stop next</h2><p class="big"><span></span> <small>km</small></p></div></div>
+      <div class="half" id="right"><svg class="map green" role="img"></svg><div class="foot"><h2>Genetic algorithm</h2><p class="big"><span></span> <small>km</small></p></div><div class="act"><p id="verdict"></p><button id="race"></button></div></div>
+    </section>
+    <section id="v-test" class="page" hidden>
+      <h1>Which settings work best?</h1>
+      <p class="lead">These five settings come from the original project. Each one plans your route 20 times, and the bar shows the average.</p>
+      <button class="main" id="run">Run the test</button>
+      <div id="rows"></div>
+      <p class="note" id="testNote"></p>
+    </section>
+    <section id="v-more" class="page" hidden></section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dTitle"><div id="dBody"></div></dialog>
+  <div id="toast" role="status"></div><p class="hide" id="say" aria-live="polite"></p>
+  <noscript><p class="page">This website needs JavaScript to draw the town and plan the routes.</p></noscript>
+</body>
+</html>
